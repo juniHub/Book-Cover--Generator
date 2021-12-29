@@ -1,0 +1,33 @@
+
+  img{
+    opacity: 0.2;
+  }
+
+
+.container {
+
+    position: relative ;
+    text-align: center;
+
+  }
+
+.container .center-top {
+  position: absolute;
+  top: 30%;
+  left: 20%;
+  font-weight: bold;
+  font-size: 30px;
+
+ 
+     
+    
+  }
+
+.container .center-bottom {
+    position: absolute ;
+    top: 40%;
+    left: 20%;
+    font-weight: bold;
+    font-size: 30px;
+    
+  }

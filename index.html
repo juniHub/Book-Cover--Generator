@@ -2,8 +2,7 @@
 <html lang="en">
 
 <head>
-    <!-- font awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" integrity="sha512-wnea99uKIC3TJF7v4eKk4Y+lMz2Mklv18+r4na2Gn1abDRPPOeef95xTzdwGD9e6zXJBteMIhZ1+68QC5byJZw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- custom -->
@@ -17,12 +16,16 @@
 <body>
     <div class="flex flex-col md:flex-row h-screen items-center">
         
-        <div id="my-node" class="bg-white lg:block w-full md:w-1/2 xl:w-2/3 h-screen">
+        <div id="my-node" class="container lg:block w-full md:w-1/2 xl:w-2/3 h-screen">
             
-                <h2 class="px-4 py-3 mt-10 flex items-center justify-center text-gray-700 text-xl font-bold" type="text" id="top">Upper Text Here</h2>
-                <h2 class="px-4 py-3 mt-10 flex items-center justify-center text-gray-700 text-xl font-bold" type="text" id="bottom">Bottom Text Here</h2>
-                <img class="w-full h-full object-cover" id="my-node-img" src="assets/bg.png" alt="defaut-bg-img">
-              
+           
+            <img class="w-full h-full object-fit" id="my-node-img" src="assets/bg.svg" alt="defaut-bg-img"> 
+            
+            <h2 class="center-top text-gray-900 text-xl font-bold" type="text" id="top">Upper Text Here</h2>
+            <h2 class="center-bottom text-gray-900 text-xl font-bold" type="text" id="bottom">Bottom Text Here</h2>
+           
+             
+    
             
         </div>
 
@@ -38,13 +41,13 @@
         <div class="text-xl md:text-2xl font-bold leading-tight mt-12">Set Background Image</div>
              <div class="mt-6">    
                    
-                            <button id="add-image" class="w-full block bg-blue-500 hover:bg-blue-400 focus:bg-blue-400 text-white font-semibold rounded-lg
+                            <button id="add-image" class="w-full block bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-semibold rounded-lg
                             px-4 py-3 mt-6" type="button" id="random-img">Get
                                 Random
                             </button>
                       
                      
-                            <input onchange="readURL(this);" type="file" class="w-full block bg-blue-500 hover:bg-blue-400 focus:bg-blue-400 text-white font-semibold rounded-lg
+                            <input onchange="readURL(this);" type="file" class="w-full block bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-semibold rounded-lg
                             px-4 py-3 mt-6" id="your-img">
                    
                   
@@ -57,7 +60,7 @@
                         placeholder="Add Bottom Text Here" >
                      
 
-                    <button id="download-btn" type="button" class="w-full block bg-blue-500 hover:bg-blue-400 focus:bg-blue-400 text-white font-semibold rounded-lg
+                    <button id="download-btn" type="button" class="w-full block bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-semibold rounded-lg
                     px-4 py-3 mt-6">Download</button>
 
                 </div> 
