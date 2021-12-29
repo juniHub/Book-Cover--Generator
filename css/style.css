@@ -1,6 +1,6 @@
 
   img{
-    opacity: 0.2;
+    opacity: 0.4;
   }
 
 
@@ -8,26 +8,45 @@
 
     position: relative ;
     text-align: center;
+    min-height: 100%;
 
   }
 
 .container .center-top {
   position: absolute;
-  top: 30%;
+  top: 20%;
   left: 20%;
   font-weight: bold;
-  font-size: 30px;
-
- 
-     
+  font-size: 2rem;
+    
     
   }
 
 .container .center-bottom {
     position: absolute ;
-    top: 40%;
+    top: 30%;
     left: 20%;
     font-weight: bold;
-    font-size: 30px;
+    font-size: 2rem;
+    
+  }
+
+  .container .center-quote {
+    position: absolute ;
+    top: 40%;
+    left: 20%;
+    right: 20%;
+    bottom: 30%;
+    font-weight: bold;
+    font-size: 1.5rem;
+ 
+  }
+
+  .container .center-author {
+    position: absolute ;
+    bottom: 10%;
+    right: 20%;
+    font-weight: bold;
+    font-size: 1rem;
     
   }
