@@ -1,5 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Amatic+SC&display=swap');
 
-  img{
+body{
+  font-family: 'Amatic SC', cursive;
+}
+
+img.bg{
     opacity: 0.4;
   }
 
@@ -16,8 +21,8 @@
   position: absolute;
   top: 20%;
   left: 20%;
-  font-weight: bold;
-  font-size: 2rem;
+  right: 20%;
+ 
     
     
   }
@@ -26,27 +31,26 @@
     position: absolute ;
     top: 30%;
     left: 20%;
-    font-weight: bold;
-    font-size: 2rem;
+    right: 20%;
+    
     
   }
 
   .container .center-quote {
     position: absolute ;
-    top: 40%;
+    top: 50%;
     left: 20%;
     right: 20%;
-    bottom: 30%;
-    font-weight: bold;
-    font-size: 1.5rem;
- 
+    
+    
   }
 
   .container .center-author {
     position: absolute ;
-    bottom: 10%;
+   
+    bottom:10%;
+    left: 20%;
     right: 20%;
-    font-weight: bold;
-    font-size: 1rem;
+   
     
   }
