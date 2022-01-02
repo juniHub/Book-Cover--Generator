@@ -3,14 +3,14 @@ const APIquotes =
 
 function addTopText() {
 	if (document.getElementById('top-text').value === '') {
-		document.getElementById('top').innerHTML = 'Type Something';
+		document.getElementById('top').innerHTML = 'Please Type Something';
 	} else {
 		document.getElementById('top').innerHTML = document.getElementById('top-text').value;
 	}
 }
 function addBotText() {
 	if (document.getElementById('bottom-text').value === '') {
-		document.getElementById('bottom').innerHTML = 'Type Something';
+		document.getElementById('bottom').innerHTML = 'Please Type Something';
 	} else {
 		document.getElementById('bottom').innerHTML = document.getElementById('bottom-text').value;
 	}
@@ -35,7 +35,8 @@ imageAdd.addEventListener(
 		//var res = await fetch('https://api.imgflip.com/get_memes');
 		//var data = await res.json();
 		//document.getElementById('my-node-img').setAttribute('src', data.data.memes[Math.floor(Math.random() * 100)].url);
-	  document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${Math.floor(Math.random()*1000)}`)
+	 let random = Math.floor(Math.random()*1000);
+	  document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}`)
 	},
 	true
 	
@@ -46,29 +47,31 @@ imageAdd.addEventListener(
 
 grayScaleImg.addEventListener(
 	'click',
-	async () => {
+	function () {
+		let random = Math.floor(Math.random()*1000);
 	
-		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${Math.floor(Math.random()*1000)}/?grayscale`);
+		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}/?grayscale`);
 	},
 	true
 );
 
 natureImg.addEventListener(
 	'click',
-	async () => {
+	function () {
+		let random = Math.floor(Math.random()*1000);
 	
-		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${Math.floor(Math.random()*1000)}/?nature`);
+		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}/?nature`);
 	},
 	true
 );
 
 
 quoteAdd.addEventListener(
-	'click',
+	'click', 
 
 	async () => {
-		var res = await fetch(APIquotes);
-		var data = await res.json();
+		let res = await fetch(APIquotes);
+		let data = await res.json();
 		document.getElementById('quote').innerHTML = `"${data[Math.floor(Math.random() * data.length)].text}"`;
 		document.getElementById('author').innerHTML = `-${data[Math.floor(Math.random() * data.length)].author}`;
 	},
