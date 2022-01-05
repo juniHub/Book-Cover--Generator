@@ -4,11 +4,6 @@ html, body{
   font-family: 'Amatic SC', cursive;
 }
 
-img.bg{
-    opacity: 0.4;
-  }
-
-
 .container {
 
     position: relative ;
@@ -19,38 +14,37 @@ img.bg{
 
 .container .center-top {
   position: absolute;
-  top: 20%;
+ 
+  top: 10%;
   left: 20%;
   right: 20%;
- 
-    
-    
+  opacity: 0.8;
+  
   }
 
 .container .center-bottom {
     position: absolute ;
-    top: 30%;
+    top: 40%;
     left: 20%;
     right: 20%;
-    
-    
+    opacity: 0.8;
+      
   }
 
   .container .center-quote {
     position: absolute ;
-    top: 50%;
+    bottom: 20%;
     left: 20%;
     right: 20%;
-    
-    
+    opacity: 0.8;
+  
   }
 
   .container .center-author {
     position: absolute ;
-   
     bottom:10%;
     left: 20%;
     right: 20%;
-   
-    
+    opacity: 0.8;
+       
   }

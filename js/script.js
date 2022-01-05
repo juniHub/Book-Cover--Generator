@@ -1,6 +1,3 @@
-const APIquotes =
-  "https://raw.githubusercontent.com/dwyl/quotes/master/quotes.json";
-
 function addTopText() {
 	if (document.getElementById('top-text').value === '') {
 		document.getElementById('top').innerHTML = 'Please Type Something';
@@ -16,17 +13,13 @@ function addBotText() {
 	}
 }
 
-let node = document.getElementById('my-node');
-let downloadBtn = document.getElementById('download-btn');
-downloadBtn.onclick = function() {
-	domtoimage.toBlob(document.getElementById('my-node')).then(function(blob) {
-		window.saveAs(blob, 'my-card.png');
-	});
-};
 
 let imageAdd = document.getElementById('add-image');
 let grayScaleImg = document.getElementById('grayScaleImg');
 let natureImg = document.getElementById('natureImg');
+
+const APIquotes =
+  "https://raw.githubusercontent.com/dwyl/quotes/master/quotes.json";
 let quoteAdd = document.getElementById('add-quote');
 
 imageAdd.addEventListener(
@@ -38,10 +31,8 @@ imageAdd.addEventListener(
 	 let random = Math.floor(Math.random()*1000);
 	  document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}`)
 	},
-	true
-	
 
-
+	false
 		
 );
 
@@ -52,7 +43,7 @@ grayScaleImg.addEventListener(
 	
 		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}/?grayscale`);
 	},
-	true
+	false
 );
 
 natureImg.addEventListener(
@@ -62,7 +53,7 @@ natureImg.addEventListener(
 	
 		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}/?nature`);
 	},
-	true
+	false
 );
 
 
@@ -76,8 +67,7 @@ quoteAdd.addEventListener(
 		document.getElementById('author').innerHTML = `-${data[Math.floor(Math.random() * data.length)].author}`;
 	},
 
-	
-	true
+	false
 );
 
 
@@ -91,5 +81,14 @@ function readURL(input) {
 	}
 }
 
+
+let node = document.getElementById('my-node');
+let downloadBtn = document.getElementById('download-btn');
+
+downloadBtn.onclick = function() {
+	domtoimage.toBlob(document.getElementById('my-node')).then(function(blob) {
+		window.saveAs(blob, 'my-card.png');
+	});
+};
 
 
