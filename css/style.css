@@ -8,43 +8,34 @@ html, body{
 
     position: relative ;
     text-align: center;
-    min-height: 100%;
+   
 
   }
 
 .container .center-top {
+  
   position: absolute;
- 
-  top: 10%;
-  left: 20%;
-  right: 20%;
-  opacity: 0.8;
+   opacity: 0.8;
+
   
   }
 
-.container .center-bottom {
-    position: absolute ;
-    top: 40%;
-    left: 20%;
-    right: 20%;
-    opacity: 0.8;
-      
-  }
+
 
   .container .center-quote {
     position: absolute ;
-    bottom: 20%;
+    bottom: 15%;
     left: 20%;
     right: 20%;
-    opacity: 0.8;
+   
   
   }
 
   .container .center-author {
     position: absolute ;
-    bottom:10%;
+    bottom: 10%;
     left: 20%;
     right: 20%;
-    opacity: 0.8;
+   
        
   }
