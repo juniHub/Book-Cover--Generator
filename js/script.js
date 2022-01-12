@@ -41,7 +41,7 @@ grayScaleImg.addEventListener(
 	function () {
 		let random = Math.floor(Math.random()*1000);
 	
-		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}/?grayscale`);
+		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600/?grayscale&${random}`);
 	},
 	false
 );
@@ -51,7 +51,7 @@ natureImg.addEventListener(
 	function () {
 		let random = Math.floor(Math.random()*1000);
 	
-		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}/?nature`);
+		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600/?nature&${random}`);
 	},
 	false
 );
@@ -82,13 +82,14 @@ function readURL(input) {
 }
 
 
-let node = document.getElementById('my-node');
+
 let downloadBtn = document.getElementById('download-btn');
 
 downloadBtn.onclick = function() {
 	domtoimage.toBlob(document.getElementById('my-node')).then(function(blob) {
 		window.saveAs(blob, 'my-card.png');
 	});
-};
+}; 
+
 
 
