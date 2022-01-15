@@ -17,10 +17,12 @@ function addBotText() {
 let imageAdd = document.getElementById('add-image');
 let grayScaleImg = document.getElementById('grayScaleImg');
 let natureImg = document.getElementById('natureImg');
+let quoteAdd = document.getElementById('add-quote');
 
 const APIquotes =
   "https://raw.githubusercontent.com/dwyl/quotes/master/quotes.json";
-let quoteAdd = document.getElementById('add-quote');
+
+
 
 imageAdd.addEventListener(
 	'click', 
@@ -28,7 +30,9 @@ imageAdd.addEventListener(
 		//var res = await fetch('https://api.imgflip.com/get_memes');
 		//var data = await res.json();
 		//document.getElementById('my-node-img').setAttribute('src', data.data.memes[Math.floor(Math.random() * 100)].url);
+		
 	 let random = Math.floor(Math.random()*1000);
+	
 	  document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}`)
 	},
 
@@ -39,8 +43,9 @@ imageAdd.addEventListener(
 grayScaleImg.addEventListener(
 	'click',
 	function () {
-		let random = Math.floor(Math.random()*1000);
-	
+		
+		
+       let random = Math.floor(Math.random()*1000);
 		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600/?grayscale&${random}`);
 	},
 	false
@@ -49,8 +54,9 @@ grayScaleImg.addEventListener(
 natureImg.addEventListener(
 	'click',
 	function () {
-		let random = Math.floor(Math.random()*1000);
-	
+		
+		
+        let random = Math.floor(Math.random()*1000);
 		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600/?nature&${random}`);
 	},
 	false
@@ -61,10 +67,12 @@ quoteAdd.addEventListener(
 	'click', 
 
 	async () => {
+		
+       	let random = Math.floor(Math.random()*1000);
 		let res = await fetch(APIquotes);
 		let data = await res.json();
-		document.getElementById('quote').innerHTML = `"${data[Math.floor(Math.random() * data.length)].text}"`;
-		document.getElementById('author').innerHTML = `-${data[Math.floor(Math.random() * data.length)].author}`;
+		document.getElementById('quote').innerHTML = `"${data[random].text}"`;
+		document.getElementById('author').innerHTML = `-${data[random].author}`;
 	},
 
 	false
