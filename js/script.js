@@ -14,10 +14,11 @@ function addBotText() {
 }
 
 
-let imageAdd = document.getElementById('add-image');
-let grayScaleImg = document.getElementById('grayScaleImg');
-let natureImg = document.getElementById('natureImg');
-let quoteAdd = document.getElementById('add-quote');
+const imageAdd = document.getElementById('add-image');
+const grayScaleImg = document.getElementById('grayScaleImg');
+const natureImg = document.getElementById('natureImg');
+const quoteAdd = document.getElementById('add-quote');
+const downloadBtn = document.getElementById('download-btn');
 
 const APIquotes =
   "https://raw.githubusercontent.com/dwyl/quotes/master/quotes.json";
@@ -36,7 +37,7 @@ imageAdd.addEventListener(
 	  document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}`)
 	},
 
-	false
+	true
 		
 );
 
@@ -45,10 +46,11 @@ grayScaleImg.addEventListener(
 	function () {
 		
 		
-       let random = Math.floor(Math.random()*1000);
+        const random = Math.floor(Math.random()*1000);
 		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600/?grayscale&${random}`);
 	},
-	false
+
+	true
 );
 
 natureImg.addEventListener(
@@ -56,10 +58,11 @@ natureImg.addEventListener(
 	function () {
 		
 		
-        let random = Math.floor(Math.random()*1000);
+        const random = Math.floor(Math.random()*1000);
 		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600/?nature&${random}`);
 	},
-	false
+
+	true
 );
 
 
@@ -68,20 +71,20 @@ quoteAdd.addEventListener(
 
 	async () => {
 		
-       	let random = Math.floor(Math.random()*1000);
+       	const random = Math.floor(Math.random()*1000);
 		let res = await fetch(APIquotes);
 		let data = await res.json();
 		document.getElementById('quote').innerHTML = `"${data[random].text}"`;
 		document.getElementById('author').innerHTML = `-${data[random].author}`;
 	},
 
-	false
+	true
 );
 
 
 function readURL(input) {
 	if (input.files && input.files[0]) {
-		var reader = new FileReader();
+		let reader = new FileReader();
 		reader.readAsDataURL(input.files[0]);
 		reader.onload = function(e) {
 			document.getElementById('my-node-img').setAttribute('src', e.target.result);
@@ -90,14 +93,13 @@ function readURL(input) {
 }
 
 
-
-let downloadBtn = document.getElementById('download-btn');
-
 downloadBtn.onclick = function() {
 	domtoimage.toBlob(document.getElementById('my-node')).then(function(blob) {
 		window.saveAs(blob, 'my-card.png');
 	});
 }; 
+
+
 
 
 
