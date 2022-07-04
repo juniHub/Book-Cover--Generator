@@ -1,104 +1,121 @@
 function addTopText() {
 	if (document.getElementById('top-text').value === '') {
-		document.getElementById('top').innerHTML = 'Please Type Something';
+		document.getElementById('top').innerHTML = 'Add Line 1';
 	} else {
 		document.getElementById('top').innerHTML = document.getElementById('top-text').value;
 	}
 }
-function addBotText() {
-	if (document.getElementById('bottom-text').value === '') {
-		document.getElementById('bottom').innerHTML = 'Please Type Something';
+function addSecondText() {
+	if (document.getElementById('second-text').value === '') {
+		document.getElementById('second').innerHTML = 'Add Line 2';
 	} else {
-		document.getElementById('bottom').innerHTML = document.getElementById('bottom-text').value;
+		document.getElementById('second').innerHTML = document.getElementById('second-text').value;
+	}
+}
+function addAuthorText() {
+	if (document.getElementById('author-text').value === '') {
+		document.getElementById('author').innerHTML = 'Add Author Name';
+	} else {
+		document.getElementById('author').innerHTML = document.getElementById('author-text').value;
+	}
+}
+function addPublisherText() {
+	if (document.getElementById('publisher-text').value === '') {
+		document.getElementById('publisher').innerHTML = 'Add Publisher Name';
+	} else {
+		document.getElementById('publisher').innerHTML = document.getElementById('publisher-text').value;
+	}
+}
+function addIssueText() {
+	if (document.getElementById('issue-text').value === '') {
+		document.getElementById('issue').innerHTML = '1';
+	} else {
+		document.getElementById('issue').innerHTML = document.getElementById('issue-text').value;
 	}
 }
 
 
-const imageAdd = document.getElementById('add-image');
-const grayScaleImg = document.getElementById('grayScaleImg');
-const natureImg = document.getElementById('natureImg');
-const quoteAdd = document.getElementById('add-quote');
-const downloadBtn = document.getElementById('download-btn');
-
-const APIquotes =
-  "https://raw.githubusercontent.com/dwyl/quotes/master/quotes.json";
-
+function addDescriptionText() {
+	if (document.getElementById('description-text').value === '') {
+		document.getElementById('description').innerHTML = 'Add Description';
+	} else {
+		document.getElementById('description').innerHTML = document.getElementById('description-text').value;
+	}
+}
 
 
-imageAdd.addEventListener(
-	'click', 
-	async () => {
-		//var res = await fetch('https://api.imgflip.com/get_memes');
-		//var data = await res.json();
-		//document.getElementById('my-node-img').setAttribute('src', data.data.memes[Math.floor(Math.random() * 100)].url);
-		
-	 let random = Math.floor(Math.random()*1000);
+document.documentElement.style.setProperty("--fontStyle", localStorage.getItem("userFont"));
+var fontInput = document.getElementById('font');
+
+fontInput.addEventListener("change", function() {
+  
+  
+	document.documentElement.style.setProperty("--fontStyle", this.value);
+   
+	localStorage.setItem("userFont", this.value);
 	
-	  document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600&random=${random}`)
-	},
-
-	true
-		
-);
-
-grayScaleImg.addEventListener(
-	'click',
-	function () {
-		
-		
-        const random = Math.floor(Math.random()*1000);
-		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600/?grayscale&${random}`);
-	},
-
-	true
-);
-
-natureImg.addEventListener(
-	'click',
-	function () {
-		
-		
-        const random = Math.floor(Math.random()*1000);
-		document.getElementById('my-node-img').setAttribute('src', `https://source.unsplash.com/random/600/?nature&${random}`);
-	},
-
-	true
-);
+  });
 
 
-quoteAdd.addEventListener(
-	'click', 
-
-	async () => {
-		
-       	const random = Math.floor(Math.random()*1000);
-		let res = await fetch(APIquotes);
-		let data = await res.json();
-		document.getElementById('quote').innerHTML = `"${data[random].text}"`;
-		document.getElementById('author').innerHTML = `-${data[random].author}`;
-	},
-
-	true
-);
+  document.documentElement.style.setProperty("--mainColor", localStorage.getItem("userBgColor"));
+  var colorInput = document.getElementById("bg-color");
+  
+  colorInput.addEventListener("change", function() {
+	
+	
+	document.documentElement.style.setProperty("--mainColor", this.value);
+   
+	localStorage.setItem("userBgColor", this.value);
+	
+  });
 
 
-function readURL(input) {
-	if (input.files && input.files[0]) {
-		let reader = new FileReader();
-		reader.readAsDataURL(input.files[0]);
-		reader.onload = function(e) {
-			document.getElementById('my-node-img').setAttribute('src', e.target.result);
-		};
-	}
-}
+document.documentElement.style.setProperty("--primaryColor", localStorage.getItem("userTitleColor"));
+var colorInput = document.getElementById("title-color");
+
+colorInput.addEventListener("change", function() {
+  
+  
+  document.documentElement.style.setProperty("--primaryColor", this.value);
+ 
+  localStorage.setItem("userTitleColor", this.value);
+  
+});
+
+document.documentElement.style.setProperty("--secondaryColor", localStorage.getItem("userBodyColor"));
+var colorInput = document.getElementById("body-color");
+
+colorInput.addEventListener("change", function() {
+  
+  
+  document.documentElement.style.setProperty("--secondaryColor", this.value);
+ 
+  localStorage.setItem("userBodyColor", this.value);
+  
+});
 
 
-downloadBtn.onclick = function() {
+document.documentElement.style.setProperty("--shapeColor", localStorage.getItem("userShapeColor"));
+var colorInput = document.getElementById("shape-color");
+
+colorInput.addEventListener("change", function() {
+  
+  
+  document.documentElement.style.setProperty("--shapeColor", this.value);
+ 
+  localStorage.setItem("userShapeColor", this.value);
+  
+});
+
+
+
+document.getElementById('download-btn').onclick = function() {
 	domtoimage.toBlob(document.getElementById('my-node')).then(function(blob) {
-		window.saveAs(blob, 'my-card.png');
+		window.saveAs(blob, 'my-book-cover.png');
 	});
-}; 
 
+
+}; 
 
 
 

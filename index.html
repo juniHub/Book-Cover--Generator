@@ -10,88 +10,121 @@
     <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Media Post Generator</title>
+    <title>Book Cover Generator</title>
 </head>
 
 <body>
     <div class="flex flex-col md:flex-row h-screen items-center">
         
         <div id="my-node" class="container flex flex-col justify-between items-center md:w-1/2 xl:w-2/3 h-full w-full">
-         
-            <img class="bg w-full h-full object-fit min-h-screen" id="my-node-img" src="assets/bg.png" alt="defaut-bg-img"> 
            
-            <h2 class="bg-white center-top text-black p-10 text-2xl font-bold h-full w-full break-words flex justify-center items-center" type="text" id="top">Your Text Here</h2>
-            <h2 class="center-quote text-gray-800 p-4 mt-6 text-xl font-bold italic min-h-fit break-words flex justify-center items-center" type="text" id="quote">"If you can dream it, you can do it"</h2>
-            <h2 class="center-author text-gray-600 p-4 mt-2 text-base font-bold italic min-h-fit break-words flex justify-center items-center" type="text" id="author">-Thich Nhat Hanh</h2>
-       
-          
+            <div id="svgwrap">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" width="800" height="1000" viewBox="0 0 100 154" enable-background="new 0 0 100 154" xml:space="preserve" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+               
+                <text id="title" font-size="14">
+                  <tspan id="top" style="text-transform: uppercase;" x="12" y="80" width="60">CODING</tspan>
+                  <tspan id="second" style="text-transform: uppercase;" x="12" y="100" width="60">IS FUN</tspan>
+                  
+                </text>
+               
+                <path id="circle" d="M81,38c5.523,0,10-4.478,10-10s-4.477-10-10-10c-5.522,0-10,4.478-10,10S75.478,38,81,38"/>
+                <text id="body">
+                  <tspan id="publisher" font-size="4" x="12" y="30">CODING LEAF</tspan>
+                  <tspan id="issue" x="78" y="30" font-size="10" width="60" height="50">8</tspan>
+                  <tspan id="author" x="12" y="55" font-size="5" width="60" height="60">Juni Nguyen</tspan>
+                  <tspan id="description" font-size="4" x="12" y="120" width="80">Learning Enlightened and Fun</tspan>
+                </text>
+                <rect id="top-line" x="12" y="60" width="72" height="0.5"/>
+                <rect id="bottom-line" x="12" y="110" width="72" height="0.5"/>
+                
+                </svg>
+            </div>
+
         </div>
 
         <div class="flex flex-col justify-center items-center p-4 md:w-1/2 xl:w-1/3 h-full w-full">
 
-       <div class="w-full h-full">
+            <div class="w-full h-full">
 
-        <img class="object-cover h-48 w-full" src="assets/codingLeafBanner.png" alt="codingLeaf banner"> 
+             <img class="object-cover h-48 w-full" src="assets/codingLeafBanner.png" alt="codingLeaf banner"> 
 
-        <div class="text-lg font-bold mt-6">
-            Media Post Generator
-        </div>
-       
-                                
-                  
-                    <div class="text-xl font-bold leading-tight mt-6">Step 1: Set Text First</div>
+                <div class="text-lg font-bold mt-6">
+                    Book Cover Generator
+                </div>
+             
+                    <div class="text-xl font-bold leading-tight mt-6">Title</div>
 
                     <input onkeyup="addTopText()" id="top-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
-                        placeholder="Add Your Text Here">
+                        placeholder="Line 1">
+                    <input onkeyup="addSecondText()" id="second-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                        placeholder="Line 2">
 
-                   
+                    <div class="text-xl font-bold leading-tight mt-6">Publisher</div>
+                    
+                    <input onkeyup="addPublisherText()" id="publisher-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                        placeholder="Publisher Name">
 
-                    <button id="add-quote" class="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border focus:border-gray-900
-                    focus:bg-white focus:outline-none" type="button">Get
-                            Random Quote
-                    </button>
-                  
+                    <div class="text-xl font-bold leading-tight mt-6">Author</div>
+                    <input onkeyup="addAuthorText()" id="author-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                        placeholder="Author Name">
+
+                    <div class="text-xl font-bold leading-tight mt-6">Issue #</div>
+                    <input onkeyup="addIssueText()" id="issue-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                            placeholder="Issue Number">
 
 
-                    <div class="text-xl font-bold leading-tight mt-6">Step 2: Set Background Image Next</div>
-                   
-                        <button id="add-image" class="w-full block bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-semibold rounded-lg
-                        px-4 py-3 mt-4" type="button" >Get
-                            Random Image
-                        </button>
+                    <div class="text-xl font-bold leading-tight mt-6">Description</div>
+                        <input onkeyup="addDescriptionText()" id="description-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                            placeholder="Short Description">
 
-                        <button id="natureImg" class="w-full block bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-semibold rounded-lg
-                        px-4 py-3 mt-4" type="button" >Get
-                            Random Nature Image
-                        </button>
 
-                        <button id="grayScaleImg" class="w-full block bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-semibold rounded-lg
-                        px-4 py-3 mt-4" type="button" >Get
-                            Random Gray Scale Image
-                        </button>
+                        <div class="text-xl font-bold leading-tight mt-6">Font Style</div>
+                            <select id="font">
+                                    <option value="'Georgia'" selected>Georgia</option>
+                                    <option value="'Cambria'">Cambria</option>
+                                    <option value="'Garamond'">Garamond</option>
+                                    <option value="'Calibri'">Calibri</option>
+                                    <option value="'Arial'">Arial</option>
+                                    <option value="'Times New Roman'">Times New Roman</option>
+                                    <option value="'Courier'">Courier</option>
+                                    <option value="'Helvetica'">Helvetica</option>
+                            </select>
+                    
 
-                       
-                 
-                        <input onchange="readURL(this);" type="file" class="w-full block bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-semibold rounded-lg
-                        px-4 py-3 mt-4" id="your-img">
-    
 
-                    <button id="download-btn" type="button" class="w-full block bg-gray-600 hover:bg-gray-400 focus:bg-gray-400 text-black font-bold rounded-lg
+                    
+                    <div class="text-xl font-bold leading-tight mt-6">Background Color</div>
+                    <input type="color" id="bg-color" class="w-full rounded-lg"
+                                value="#fef6e4">
+
+                    <div class="text-xl font-bold leading-tight mt-6">Title Color</div>
+                            <input type="color" id="title-color" class="w-full rounded-lg"
+                                value="#f582ae">
+
+                    <div class="text-xl font-bold leading-tight mt-6">Body Color</div>
+                            <input type="color" id="body-color" class="w-full rounded-lg"
+                                value="#8bd3dd">
+
+                    <div class="text-xl font-bold leading-tight mt-6">Circle and Line Color</div>
+                            <input type="color" id="shape-color" class="w-full rounded-lg"
+                                value="#001858">
+
+  
+
+                    <button id="download-btn" type="button" class="w-full block bg-black hover:bg-gray-400 focus:bg-gray-400 text-white font-bold rounded-lg
                     px-4 py-3 mt-4">Download</button>
 
+             
 
                 <div class="text-sm text-gray-800 mt-6">
                         
                     &copy; 2022 <a href="https://hellojuninguyen.netlify.app/" target="_blank">juniNguyen@codingLeaf </a>- All Rights Reserved.
                     
                 </div>
-                <div class="text-sm text-gray-800 mt-2">
-                        
-                    Random Images from  <a href="https://unsplash.com/" target="_blank">Unsplash</a>
-                </div>
+              
            
          
-     </div>
+        </div>
      </div>
       
     </div>

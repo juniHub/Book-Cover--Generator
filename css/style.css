@@ -1,4 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Amatic+SC&display=swap');
+:root {
+  --mainColor: #fef6e4;
+  --primaryColor: #f582ae;
+  --secondaryColor: #8bd3dd;
+  --shapeColor: #001858;
+  --fontStyle: Georgia;
+}
 
 html, body{
   background-color: #fffffe;
@@ -38,4 +44,22 @@ html, body{
     right: 20%;
    
        
+  }
+
+  #svgwrap {
+    background: var(--mainColor);
+    
+  }
+
+  #title {
+     fill:  var(--primaryColor);
+     font-family: var(--fontStyle);
+  }
+  #body{
+    fill: var(--secondaryColor);
+    font-family: var(--fontStyle);
+  }
+
+  #circle, #top-line, #bottom-line{
+    fill: var(--shapeColor);
   }
