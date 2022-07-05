@@ -14,36 +14,8 @@ html, body{
 
     position: relative ;
     text-align: center;
-   
+    margin-top: 8rem;
 
-  }
-
-.container .center-top {
-  
-  position: absolute;
-  opacity: 0.8;
-
-  
-  }
-
-
-
-  .container .center-quote {
-    position: absolute ;
-    bottom: 15%;
-    left: 20%;
-    right: 20%;
-   
-  
-  }
-
-  .container .center-author {
-    position: absolute ;
-    bottom: 10%;
-    left: 20%;
-    right: 20%;
-   
-       
   }
 
   #svgwrap {
