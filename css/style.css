@@ -1,9 +1,10 @@
+
 :root {
-  --mainColor: #fef6e4;
-  --primaryColor: #f582ae;
-  --secondaryColor: #8bd3dd;
-  --shapeColor: #001858;
-  --fontStyle: Georgia;
+  --mainColor: #f0f8ff; 
+  --primaryColor: #ff69b4;
+  --secondaryColor: #00bfff; 
+  --shapeColor: #ff4500; 
+  --fontStyle: "Comic Sans MS", cursive, sans-serif;
 }
 
 html, body{
@@ -11,27 +12,29 @@ html, body{
 }
 
 .container {
-
-    position: relative ;
+    position: relative;
     text-align: center;
     margin-top: 8rem;
+}
 
-  }
-
-  #svgwrap {
+#svgwrap {
     background: var(--mainColor);
-    
-  }
+}
 
-  #title {
+#title {
      fill:  var(--primaryColor);
      font-family: var(--fontStyle);
-  }
-  #body{
+}
+
+#body{
     fill: var(--secondaryColor);
     font-family: var(--fontStyle);
-  }
+}
 
-  #circle, #top-line, #bottom-line{
+#circle, #top-line, #bottom-line{
     fill: var(--shapeColor);
-  }
+}
+
+#geo-rect1, #geo-rect2, #geo-polygon {
+    fill: var(--shapeColor);
+}

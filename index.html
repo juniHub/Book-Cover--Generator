@@ -31,15 +31,22 @@
                   
                 </text>
                
-                <path id="circle" d="M81,38c5.523,0,10-4.478,10-10s-4.477-10-10-10c-5.522,0-10,4.478-10,10S75.478,38,81,38"/>
+                <g id="default-style">
+                    <path id="circle" d="M81,38c5.523,0,10-4.478,10-10s-4.477-10-10-10c-5.522,0-10,4.478-10,10S75.478,38,81,38"/>
+                    <rect id="top-line" x="12" y="60" width="72" height="0.5"/>
+                    <rect id="bottom-line" x="12" y="110" width="72" height="0.5"/>
+                </g>
+                <g id="geometric-style" style="display:none;">
+                    <rect id="geo-rect1" x="10" y="10" width="30" height="30" opacity="0.8"/>
+                    <rect id="geo-rect2" x="60" y="120" width="40" height="20" opacity="0.7"/>
+                    <polygon id="geo-polygon" points="50,15 90,110 10,110" opacity="0.6" />
+                </g>
+
                 <text id="body">
                   <tspan id="publisher" font-size="4" x="12" y="30">CODING LEAF</tspan>
-                  <tspan id="issue" x="78" y="30" font-size="10" width="60" height="50">8</tspan>
-                  <tspan id="author" x="12" y="55" font-size="5" width="60" height="60">Juni Nguyen</tspan>
+                  <tspan id="author" x="81" y="30" font-size="3" text-anchor="middle">Juni Nguyen</tspan>
                   <tspan id="description" font-size="4" x="12" y="120" width="80">Learning Enlightened and Fun</tspan>
                 </text>
-                <rect id="top-line" x="12" y="60" width="72" height="0.5"/>
-                <rect id="bottom-line" x="12" y="110" width="72" height="0.5"/>
                 
                 </svg>
             </div>
@@ -58,46 +65,63 @@
              
                     <div class="text-xl font-bold leading-tight mt-6">Title</div>
 
-                    <input onkeyup="addTopText()" id="top-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                    <input id="top-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
                         placeholder="Line 1">
-                    <input onkeyup="addSecondText()" id="second-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                    <input id="second-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
                         placeholder="Line 2">
 
                     <div class="text-xl font-bold leading-tight mt-6">Publisher</div>
                     
-                    <input onkeyup="addPublisherText()" id="publisher-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                    <input id="publisher-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
                         placeholder="Publisher Name">
 
                     <div class="text-xl font-bold leading-tight mt-6">Author</div>
-                    <input onkeyup="addAuthorText()" id="author-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                    <input id="author-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
                         placeholder="Author Name">
 
-                    <div class="text-xl font-bold leading-tight mt-6">Issue #</div>
-                    <input onkeyup="addIssueText()" id="issue-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
-                            placeholder="Issue Number">
-
-
                     <div class="text-xl font-bold leading-tight mt-6">Description</div>
-                        <input onkeyup="addDescriptionText()" id="description-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                        <input id="description-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
                             placeholder="Short Description">
 
+                        <div class="text-xl font-bold leading-tight mt-6">Design Style</div>
+                            <select id="design-style" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none">
+                                    <option value="default" selected>Default</option>
+                                    <option value="geometric">Geometric</option>
+                            </select>
+                            <div id="geometric-options" style="display: none;">
+                                <div class="text-xl font-bold leading-tight mt-6">Geometric Shape 1 (Rectangle)</div>
+                                <div class="flex">
+                                    <input type="number" id="geo-rect1-x" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="X" value="10">
+                                    <input type="number" id="geo-rect1-y" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Y" value="10">
+                                    <input type="number" id="geo-rect1-width" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Width" value="30">
+                                    <input type="number" id="geo-rect1-height" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Height" value="30">
+                                </div>
+                            
+                                <div class="text-xl font-bold leading-tight mt-6">Geometric Shape 2 (Rectangle)</div>
+                                <div class="flex">
+                                    <input type="number" id="geo-rect2-x" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="X" value="60">
+                                    <input type="number" id="geo-rect2-y" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Y" value="120">
+                                    <input type="number" id="geo-rect2-width" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Width" value="40">
+                                    <input type="number" id="geo-rect2-height" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Height" value="20">
+                                </div>
+                            
+                                <div class="text-xl font-bold leading-tight mt-6">Geometric Shape 3 (Polygon)</div>
+                                <input type="text" id="geo-polygon-points" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Points" value="50,15 90,110 10,110">
+                            </div>
 
                         <div class="text-xl font-bold leading-tight mt-6">Font Style</div>
-                            <select id="font">
-                                    <option value="'Georgia'" selected>Georgia</option>
-                                    <option value="'Cambria'">Cambria</option>
-                                    <option value="'Tahoma'">Tahoma</option>
-                                    <option value="'Calibri'">Calibri</option>
-                                    <option value="'Arial'">Arial</option>
-                                    <option value="'Times New Roman'">Times New Roman</option>
-                                    <option value="'Courier'">Courier</option>
-                                    <option value="'Trebuchet MS'">Trebuchet MS</option>
-                                    <option value="'Comic Sans MS'">Comic Sans MS</option>
-                                    <option value="'Impact'">Impact</option>
+                            <select id="font" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none">
+                                    <option value="Georgia" selected>Georgia</option>
+                                    <option value="Cambria">Cambria</option>
+                                    <option value="Tahoma">Tahoma</option>
+                                    <option value="Calibri">Calibri</option>
+                                    <option value="Arial">Arial</option>
+                                    <option value="Times New Roman">Times New Roman</option>
+                                    <option value="Courier">Courier</option>
+                                    <option value="Trebuchet MS">Trebuchet MS</option>
+                                    <option value="Comic Sans MS">Comic Sans MS</option>
+                                    <option value="Impact">Impact</option>
                             </select>
-                    
-
-
                     
                     <div class="text-xl font-bold leading-tight mt-6">Background Color</div>
                     <input type="color" id="bg-color" class="w-full rounded-lg"
@@ -111,16 +135,12 @@
                             <input type="color" id="body-color" class="w-full rounded-lg"
                                 value="#8bd3dd">
 
-                    <div class="text-xl font-bold leading-tight mt-6">Circle and Line Color</div>
+                    <div class="text-xl font-bold leading-tight mt-6">Shape Color</div>
                             <input type="color" id="shape-color" class="w-full rounded-lg"
                                 value="#001858">
 
-  
-
                     <button id="download-btn" type="button" class="w-full block bg-black hover:bg-gray-400 focus:bg-gray-400 text-white font-bold rounded-lg
                     px-4 py-3 mt-4">Download</button>
-
-             
 
                 <div class="text-sm text-gray-800 mt-6">
                         
@@ -131,8 +151,7 @@
            
          
         </div>
-     </div>
-      
+
     </div>
 
    
