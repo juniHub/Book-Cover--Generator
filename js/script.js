@@ -85,11 +85,11 @@ document.addEventListener('DOMContentLoaded', () => {
     shapeColorPicker.addEventListener('input', () => setStyleAndStore('--shapeColor', shapeColorPicker.value, 'userShapeColor'));
 
     // --- Load from Local Storage on Initial Load ---
-    const userFont = localStorage.getItem('userFont') || 'Comic Sans MS';
-    const userBgColor = localStorage.getItem('userBgColor') || '#f0f8ff';
-    const userTitleColor = localStorage.getItem('userTitleColor') || '#ff69b4';
-    const userBodyColor = localStorage.getItem('userBodyColor') || '#00bfff';
-    const userShapeColor = localStorage.getItem('userShapeColor') || '#ff4500';
+    const userFont = localStorage.getItem('userFont') || 'Tahoma';
+    const userBgColor = localStorage.getItem('userBgColor') || '#F8F8F8';
+    const userTitleColor = localStorage.getItem('userTitleColor') || '#2C3E50';
+    const userBodyColor = localStorage.getItem('userBodyColor') || '#34495E';
+    const userShapeColor = localStorage.getItem('userShapeColor') || '#E74C3C';
 
     document.documentElement.style.setProperty('--fontStyle', userFont);
     document.documentElement.style.setProperty('--mainColor', userBgColor);

@@ -1,10 +1,10 @@
 
 :root {
-  --mainColor: #f0f8ff; 
-  --primaryColor: #ff69b4;
-  --secondaryColor: #00bfff; 
-  --shapeColor: #ff4500; 
-  --fontStyle: "Comic Sans MS", cursive, sans-serif;
+  --mainColor: #F8F8F8; 
+  --primaryColor: #2C3E50;
+  --secondaryColor: #34495E; 
+  --shapeColor: #E74C3C; 
+  --fontStyle: "Tahoma", sans-serif;
 }
 
 html, body{
