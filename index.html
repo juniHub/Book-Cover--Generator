@@ -23,34 +23,21 @@
         <div id="my-node" class="container flex flex-col justify-between items-center md:w-1/2 xl:w-2/3 h-full w-full">
            
             <div id="svgwrap">
-                <svg role="img" aria-label="Book cover preview" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" width="400" height="600" viewBox="0 0 100 154" enable-background="new 0 0 100 154" xml:space="preserve" xmlns:xml="http://www.w3.org/XML/1998/namespace">
-                
+                <svg id="cover" role="img" aria-label="Book cover preview" xmlns="http://www.w3.org/2000/svg" width="400" height="616" viewBox="0 0 100 154">
+                <!-- Shapes for the chosen design style are drawn here by js/script.js. -->
+                <g id="shapes"></g>
 
-               
-                <g id="default-style" style="display:none;">
-                    <path id="circle" d="M81,38c5.523,0,10-4.478,10-10s-4.477-10-10-10c-5.522,0-10,4.478-10,10S75.478,38,81,38"/>
-                    <rect id="top-line" x="12" y="60" width="72" height="0.5"/>
-                    <rect id="bottom-line" x="12" y="110" width="72" height="0.5"/>
-                </g>
-                <g id="geometric-style">
-                    <rect id="geo-rect1" x="10" y="10" width="30" height="30" opacity="0.8"/>
-                    <rect id="geo-rect2" x="60" y="120" width="40" height="20" opacity="0.7"/>
-                    <polygon id="geo-polygon" points="50,15 90,110 10,110" opacity="0.6" />
-                </g>
-
-                <!-- The title is drawn after the shapes so it stays readable on top of them. -->
-                <text id="title" font-size="14">
-                  <tspan id="top" style="text-transform: uppercase;" x="12" y="80" width="60">CODING</tspan>
-                  <tspan id="second" style="text-transform: uppercase;" x="12" y="100" width="60">IS FUN</tspan>
-                  
+                <!-- The text is drawn after the shapes so it stays readable on top of them. -->
+                <text id="title">
+                  <tspan id="top"></tspan>
+                  <tspan id="second"></tspan>
                 </text>
 
                 <text id="body">
-                  <tspan id="publisher" font-size="4" x="12" y="30">CODING LEAF</tspan>
-                  <tspan id="author" x="81" y="30" font-size="3" text-anchor="middle">Juni Nguyen</tspan>
-                  <tspan id="description" font-size="4" x="12" y="120" width="80">Learning Enlightened and Fun</tspan>
+                  <tspan id="publisher"></tspan>
+                  <tspan id="author"></tspan>
+                  <tspan id="description"></tspan>
                 </text>
-                
                 </svg>
             </div>
 
@@ -69,54 +56,110 @@
                     <div class="text-xl font-bold leading-tight mt-6">Title</div>
 
                     <input id="top-text" aria-label="Title line 1" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
-                        placeholder="Line 1">
+                        placeholder="Line 1" value="Coding">
                     <input id="second-text" aria-label="Title line 2" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
-                        placeholder="Line 2">
+                        placeholder="Line 2 (optional)" value="Is Fun">
 
-                    <div class="text-xl font-bold leading-tight mt-6">Publisher</div>
-                    
-                    <input id="publisher-text" aria-label="Publisher name" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
-                        placeholder="Publisher Name">
+                    <label class="block text-xl font-bold leading-tight mt-6" for="publisher-text">Publisher</label>
+                    <input id="publisher-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                        placeholder="Publisher Name" value="CODING LEAF">
 
-                    <div class="text-xl font-bold leading-tight mt-6">Author</div>
-                    <input id="author-text" aria-label="Author name" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
-                        placeholder="Author Name">
+                    <label class="block text-xl font-bold leading-tight mt-6" for="author-text">Author</label>
+                    <input id="author-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                        placeholder="Author Name" value="Juni Nguyen">
 
-                    <div class="text-xl font-bold leading-tight mt-6">Description</div>
-                        <input id="description-text" aria-label="Short description" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
-                            placeholder="Short Description">
+                    <label class="block text-xl font-bold leading-tight mt-6" for="description-text">Description</label>
+                    <input id="description-text" type="text" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"
+                        placeholder="Short Description" value="Learning Enlightened and Fun">
+                    <p class="text-sm text-gray-800 mt-2">Leave a box empty to leave that text off the cover.</p>
 
-                        <div class="text-xl font-bold leading-tight mt-6">Design Style</div>
-                            <select id="design-style" aria-label="Design style" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none">
-                                    <option value="default">Default</option>
-                                    <option value="geometric" selected>Geometric</option>
+                    <label class="block text-xl font-bold leading-tight mt-6" for="design-style">Design Style</label>
+                    <select id="design-style" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none"></select>
+                    <p id="design-style-note" class="text-sm text-gray-800 mt-2"></p>
+
+                    <div id="geometric-options">
+                                <p class="text-sm text-gray-800 mt-4">
+                                    Positions and sizes are measured on a grid that is <strong>100 wide and 154 tall</strong>.
+                                    "From left" 0 is the left edge and 50 is the middle; "From top" 0 is the top edge and 154 is the bottom.
+                                </p>
+                                <fieldset class="mt-4">
+                                    <legend class="font-bold">Shape 1 (rectangle)</legend>
+                                    <div class="grid grid-cols-2 gap-2">
+                                    <label class="block text-sm text-gray-800">From left
+                                        <input type="number" id="geo-rect1-x" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" value="10" title="Distance of the shape's left edge from the left edge of the cover. 0 is the left edge, 100 is the right edge.">
+                                    </label>
+                                    <label class="block text-sm text-gray-800">From top
+                                        <input type="number" id="geo-rect1-y" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" value="10" title="Distance of the shape's top edge from the top of the cover. 0 is the top, 154 is the bottom.">
+                                    </label>
+                                    <label class="block text-sm text-gray-800">Width
+                                        <input type="number" id="geo-rect1-width" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" value="30" title="How wide the shape is. The whole cover is 100 wide.">
+                                    </label>
+                                    <label class="block text-sm text-gray-800">Height
+                                        <input type="number" id="geo-rect1-height" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" value="30" title="How tall the shape is. The whole cover is 154 tall.">
+                                    </label>
+                                    </div>
+                                </fieldset>
+                                <fieldset class="mt-4">
+                                    <legend class="font-bold">Shape 2 (rectangle)</legend>
+                                    <div class="grid grid-cols-2 gap-2">
+                                    <label class="block text-sm text-gray-800">From left
+                                        <input type="number" id="geo-rect2-x" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" value="60" title="Distance of the shape's left edge from the left edge of the cover. 0 is the left edge, 100 is the right edge.">
+                                    </label>
+                                    <label class="block text-sm text-gray-800">From top
+                                        <input type="number" id="geo-rect2-y" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" value="120" title="Distance of the shape's top edge from the top of the cover. 0 is the top, 154 is the bottom.">
+                                    </label>
+                                    <label class="block text-sm text-gray-800">Width
+                                        <input type="number" id="geo-rect2-width" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" value="40" title="How wide the shape is. The whole cover is 100 wide.">
+                                    </label>
+                                    <label class="block text-sm text-gray-800">Height
+                                        <input type="number" id="geo-rect2-height" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" value="20" title="How tall the shape is. The whole cover is 154 tall.">
+                                    </label>
+                                    </div>
+                                </fieldset>
+                                <fieldset class="mt-4">
+                                    <legend class="font-bold">Shape 3 (triangle or polygon)</legend>
+                                    <label class="block text-sm text-gray-800" for="geo-polygon-points">Corners</label>
+                                    <input type="text" id="geo-polygon-points" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="50,15 90,110 10,110" value="50,15 90,110 10,110" aria-describedby="geo-polygon-help">
+                                    <p id="geo-polygon-help" class="text-sm text-gray-800 mt-2">
+                                        One corner per pair, written as <em>from left,from top</em> with a space between corners.
+                                        For example <code>50,15 90,110 10,110</code> is a triangle with its tip near the top middle.
+                                        Use three or more corners.
+                                    </p>
+                                </fieldset>
+                    </div>
+
+                    <div class="text-xl font-bold leading-tight mt-6">Layout</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="block text-sm text-gray-800">Title position
+                            <select id="title-position" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none">
+                                <option value="upper">Upper</option>
+                                <option value="middle" selected>Middle</option>
+                                <option value="lower">Lower</option>
                             </select>
-                            <div id="geometric-options">
-                                <div class="text-xl font-bold leading-tight mt-6">Geometric Shape 1 (Rectangle)</div>
-                                <div class="flex">
-                                    <input type="number" id="geo-rect1-x" aria-label="Shape 1 X position" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="X" value="10">
-                                    <input type="number" id="geo-rect1-y" aria-label="Shape 1 Y position" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Y" value="10">
-                                    <input type="number" id="geo-rect1-width" aria-label="Shape 1 width" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Width" value="30">
-                                    <input type="number" id="geo-rect1-height" aria-label="Shape 1 height" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Height" value="30">
-                                </div>
-                            
-                                <div class="text-xl font-bold leading-tight mt-6">Geometric Shape 2 (Rectangle)</div>
-                                <div class="flex">
-                                    <input type="number" id="geo-rect2-x" aria-label="Shape 2 X position" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="X" value="60">
-                                    <input type="number" id="geo-rect2-y" aria-label="Shape 2 Y position" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Y" value="120">
-                                    <input type="number" id="geo-rect2-width" aria-label="Shape 2 width" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Width" value="40">
-                                    <input type="number" id="geo-rect2-height" aria-label="Shape 2 height" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Height" value="20">
-                                </div>
-                            
-                                <div class="text-xl font-bold leading-tight mt-6">Geometric Shape 3 (Polygon)</div>
-                                <input type="text" id="geo-polygon-points" aria-label="Shape 3 points, as x,y pairs separated by spaces" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none" placeholder="Points" value="50,15 90,110 10,110">
-                            </div>
+                        </label>
+                        <label class="block text-sm text-gray-800">Text alignment
+                            <select id="text-align" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none">
+                                <option value="left" selected>Left</option>
+                                <option value="center">Center</option>
+                                <option value="right">Right</option>
+                            </select>
+                        </label>
+                    </div>
 
-                        <div class="text-xl font-bold leading-tight mt-6">Font Style</div>
-                            <select id="font" aria-label="Font style" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none">
-                                    <option value="Georgia" selected>Georgia</option>
+                    <label class="block text-sm text-gray-800 mt-4" for="title-size">Title size: <span id="title-size-value">14</span></label>
+                    <input type="range" id="title-size" min="8" max="22" step="1" value="14" class="w-full">
+
+                    <label class="block text-sm text-gray-800 mt-4" for="body-size">Other text size: <span id="body-size-value">4</span></label>
+                    <input type="range" id="body-size" min="3" max="7" step="0.5" value="4" class="w-full">
+
+                    <label class="block text-sm text-gray-800 mt-4"><input type="checkbox" id="title-uppercase" checked> Show the title in capital letters</label>
+                    <p class="text-sm text-gray-800 mt-2">Text that is too long for the cover is shrunk to fit.</p>
+
+                    <label class="block text-xl font-bold leading-tight mt-6" for="font">Font Style</label>
+                            <select id="font" class="w-full px-4 py-3 rounded-lg bg-gray-100 mt-2 border focus:border-gray-900 focus:bg-white focus:outline-none">
+                                    <option value="Georgia">Georgia</option>
                                     <option value="Cambria">Cambria</option>
-                                    <option value="Tahoma">Tahoma</option>
+                                    <option value="Tahoma" selected>Tahoma</option>
                                     <option value="Calibri">Calibri</option>
                                     <option value="Arial">Arial</option>
                                     <option value="Times New Roman">Times New Roman</option>
@@ -125,26 +168,35 @@
                                     <option value="Comic Sans MS">Comic Sans MS</option>
                                     <option value="Impact">Impact</option>
                             </select>
-                    
-                    <div class="text-xl font-bold leading-tight mt-6">Background Color</div>
-                    <input type="color" id="bg-color" aria-label="Background color" class="w-full rounded-lg"
-                                value="#fef6e4">
 
-                    <div class="text-xl font-bold leading-tight mt-6">Title Color</div>
-                            <input type="color" id="title-color" aria-label="Title color" class="w-full rounded-lg"
-                                value="#f582ae">
+                    <div class="text-xl font-bold leading-tight mt-6">Colors</div>
+                    <p class="text-sm text-gray-800 mt-2">Start from a palette, then adjust any color.</p>
+                    <div id="palettes" class="flex flex-wrap gap-2 mt-2"></div>
+                    <div class="grid grid-cols-2 gap-2 mt-4">
+                        <label class="block text-sm text-gray-800">Background
+                            <input type="color" id="bg-color" class="w-full rounded-lg" value="#f8f8f8">
+                        </label>
+                        <label class="block text-sm text-gray-800">Title
+                            <input type="color" id="title-color" class="w-full rounded-lg" value="#2c3e50">
+                        </label>
+                        <label class="block text-sm text-gray-800">Other text
+                            <input type="color" id="body-color" class="w-full rounded-lg" value="#34495e">
+                        </label>
+                        <label class="block text-sm text-gray-800">Shapes
+                            <input type="color" id="shape-color" class="w-full rounded-lg" value="#e74c3c">
+                        </label>
+                    </div>
 
-                    <div class="text-xl font-bold leading-tight mt-6">Body Color</div>
-                            <input type="color" id="body-color" aria-label="Body color" class="w-full rounded-lg"
-                                value="#8bd3dd">
-
-                    <div class="text-xl font-bold leading-tight mt-6">Shape Color</div>
-                            <input type="color" id="shape-color" aria-label="Shape color" class="w-full rounded-lg"
-                                value="#001858">
-
-                    <button id="download-btn" type="button" class="w-full block bg-black hover:bg-gray-400 focus:bg-gray-400 text-white font-bold rounded-lg
-                    px-4 py-3 mt-4">Download</button>
+                    <div class="text-xl font-bold leading-tight mt-6">Download</div>
+                    <div class="grid grid-cols-3 gap-2 mt-2">
+                        <button id="download-png" type="button" class="download-btn bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-bold rounded-lg px-2 py-3" title="A picture file, good for sharing online">PNG</button>
+                        <button id="download-pdf" type="button" class="download-btn bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-bold rounded-lg px-2 py-3" title="A one-page document, good for printing">PDF</button>
+                        <button id="download-svg" type="button" class="download-btn bg-black hover:bg-gray-600 focus:bg-gray-600 text-white font-bold rounded-lg px-2 py-3" title="A vector file that stays sharp at any size">SVG</button>
+                    </div>
+                    <p class="text-sm text-gray-800 mt-2">PNG for sharing, PDF for printing (6 inches wide), SVG for editing in a design app.</p>
                     <p id="download-status" role="status" class="text-sm text-gray-800 mt-2"></p>
+
+                    <button id="reset-btn" type="button" class="w-full block bg-gray-200 hover:bg-gray-400 focus:bg-gray-400 text-gray-900 font-bold rounded-lg px-4 py-3 mt-4">Start over</button>
 
                 <div class="text-sm text-gray-800 mt-6">
                         
