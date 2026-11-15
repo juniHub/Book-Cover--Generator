@@ -1,9 +1,8 @@
-
 :root {
-  --mainColor: #F8F8F8; 
+  --mainColor: #F8F8F8;
   --primaryColor: #2C3E50;
-  --secondaryColor: #34495E; 
-  --shapeColor: #E74C3C; 
+  --secondaryColor: #34495E;
+  --shapeColor: #E74C3C;
   --fontStyle: "Tahoma", sans-serif;
 }
 
@@ -19,6 +18,13 @@ html, body{
 
 #svgwrap {
     background: var(--mainColor);
+    line-height: 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+#cover {
+    max-width: 100%;
+    height: auto;
 }
 
 #title {
@@ -31,10 +37,51 @@ html, body{
     font-family: var(--fontStyle);
 }
 
-#circle, #top-line, #bottom-line{
+/* Shapes drawn by script.js: filled shapes and outlined ones (the frame). */
+#shapes .shape {
     fill: var(--shapeColor);
 }
 
-#geo-rect1, #geo-rect2, #geo-polygon {
-    fill: var(--shapeColor);
+#shapes .shape-line {
+    fill: none;
+    stroke: var(--shapeColor);
+}
+
+/* Color palette buttons */
+.palette {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    background: #fff;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.palette:hover,
+.palette:focus {
+    border-color: #111827;
+}
+
+.palette .swatches {
+    display: inline-flex;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+.palette .swatches span {
+    width: 0.75rem;
+    height: 1rem;
+}
+
+input[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.download-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
 }
